@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <title>Shitje Atlete</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .produkt {
+            background: white;
+            width: 320px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 250px;
+        }
+
+        select, button {
+            padding: 8px;
+            margin-top: 10px;
+            width: 80%;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #kontakt {
+            display: none;
+            margin-top: 20px;
+            background: #e6f2ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Shitje Atlete</h1>
+
+<div class="produkt">
+    <img id="atlete" src="atlete-zeza.jpg" alt="Atlete">
+
+    <h2>Atlete Sportive</h2>
+    <p>Çmimi: 50€</p>
+
+    <label>Zgjidh ngjyrën:</label><br>
+    <select onchange="ndryshoNgjyren(this.value)">
+        <option value="zeza">Të zeza</option>
+        <option value="bardha">Të bardha</option>
+        <option value="kuqe">Të kuqe</option>
+    </select>
+
+    <br><br>
+
+    <label>Zgjidh numrin:</label><br>
+    <select id="numri">
+        <option>38</option>
+        <option>39</option>
+        <option>40</option>
+        <option>41</option>
+        <option>42</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="porosit()">Porosit</button>
+
+    <div id="kontakt">
+        <h3>Na kontaktoni</h3>
+        <p>📸 Instagram: @atlete_store</p>
+        <p>📘 Facebook: Atlete Store</p>
+        <p>📞 Tel: 069 123 4567</p>
+    </div>
+</div>
+
+<script>
+function ndryshoNgjyren(ngjyra) {
+    var foto = document.getElementById("atlete");
+
+    if (ngjyra === "zeza") {
+        foto.src = "atlete-zeza.jpg";
+    } else if (ngjyra === "bardha") {
+        foto.src = "atlete-te-bardha.jpg";
+    } else if (ngjyra === "kuqe") {
+        foto.src = "atlete-te-kuqe.jpg";
+    }
+}
+
+function porosit() {
+    document.getElementById("kontakt").style.display = "block";
+}
+</script>
+
+</body>
+</html>
